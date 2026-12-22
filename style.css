@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&display=swap');
+:root{color-scheme:light;--ink:#593820;--gold:#b78a4a;--darkgold:#805020;--travel-art:url('assets/reise-hintergrund-ipad.webp')}
+*{box-sizing:border-box}
+html{background:#e9d6b4;overscroll-behavior-y:none}
+body{margin:0;color:var(--ink);font:20px 'Cormorant Garamond',Georgia,serif;isolation:isolate;overscroll-behavior-y:none}
+body::before{content:"";position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,1060px);height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:#e9d6b4 linear-gradient(#faeed61a,#faeed61a) center/100% 100% no-repeat;background-image:linear-gradient(#faeed61a,#faeed61a),var(--travel-art);background-size:100% 100%,cover;background-position:center;background-repeat:no-repeat}
+button,input{font:inherit}
+button,a,summary,input{touch-action:manipulation}
+button,a,summary{ -webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #805020;outline-offset:3px}
+.page{position:relative;max-width:1060px;min-height:100svh;margin:auto;padding:80px 0 70px}
+.paper{position:relative;width:68%;max-width:720px;margin:auto;padding:35px 24px 30px;background:radial-gradient(ellipse at 50% 25%,#fff8e9f7 0%,#f8e7cafa 85%,#ecd4a9f9 100%);border:1px solid #b78949;outline:1px solid #d4ae70;outline-offset:-9px;box-shadow:0 0 0 5px #fff0d08a,0 12px 35px #52310c48;text-align:center}
+.paper::before,.paper::after{content:'❦';position:absolute;color:#b78a4a;font-size:30px;pointer-events:none}
+.paper::before{top:7px;left:14px}.paper::after{bottom:7px;right:14px;transform:rotate(180deg)}
+.hero{padding:20px 0 13px}.compass{color:#9c692e;font-size:21px;letter-spacing:4px}
+.eyebrow{margin:12px 0 5px;font-size:14px;letter-spacing:.15em;text-transform:uppercase;color:#956d3d}
+h1{margin:12px auto 13px;max-width:650px;font:400 clamp(38px,5.5vw,70px)/.98 'Great Vibes',cursive;color:#764318;text-shadow:1px 2px 0 #fff3dc}
+h1 span{display:block}
+.subtitle{max-width:450px;margin:17px auto;font-size:clamp(18px,2.3vw,26px);line-height:1.13;font-weight:600;color:#653c1d}
+.ornament{color:#b78a4a;margin:18px auto;font-size:22px;letter-spacing:3px}
+.collection{position:relative;margin:12px auto 0;padding:24px 16px 21px;border:1px solid #c99d63;background:#fff7e9b8;box-shadow:0 3px 18px #8c602620}
+.collection::before,.collection::after{content:'❧';position:absolute;color:#b78a4a;font-size:23px;pointer-events:none}.collection::before{top:0;left:6px}.collection::after{bottom:0;right:6px;transform:rotate(180deg)}
+h2{margin:0 0 18px;font-size:clamp(17px,2.2vw,24px);line-height:1.18;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.songs{display:grid;gap:14px}
+.song{min-width:0;padding:14px;border:1px solid #c99d63;background:#fffaf0;box-shadow:0 2px 10px #8c60261a;text-align:left}
+.song-heading{display:flex;align-items:center;gap:16px;min-width:0}
+.cover{flex:0 0 100px;width:100px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border:1px solid #b98c4e;outline:1px solid #f4e2bb;outline-offset:-5px;background:radial-gradient(ellipse at top,#f9e9c6,#d7b17e);color:#805020;text-align:center;box-shadow:0 3px 8px #6d461d24}
+.cover img{display:block;width:100%;height:100%;object-fit:cover}.cover-symbol{font-size:38px;line-height:1}.cover-stars{font-size:11px;letter-spacing:2px;display:block;margin:4px 0}
+.track-info{min-width:0}
+.track-info h3{margin:0 0 3px;font-size:clamp(23px,3vw,30px);line-height:1.02;font-weight:600;overflow-wrap:anywhere}
+.track-info p{margin:0;color:#86653c;font-size:18px;line-height:1.2;font-style:italic;overflow-wrap:anywhere}
+.song-controls{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;margin-top:16px}
+.play{display:grid;place-items:center;border:1px solid #a9793c;border-radius:50%;width:48px;height:48px;background:linear-gradient(#f9e9c6,#e6c590);color:#69401c;font-family:Georgia,serif;font-size:20px;cursor:pointer;box-shadow:0 2px 7px #6d461d24}
+.play:not(:disabled):hover,.download[href]:hover{background:#fff0ce}
+.play:disabled{opacity:.5;cursor:default}
+.progress{display:grid;gap:5px;min-width:0}
+.seek{width:100%;margin:0;accent-color:#a47738;cursor:pointer;height:25px}
+.seek:disabled{opacity:.45;cursor:default}
+.times{display:flex;justify-content:space-between;font:13px Georgia,serif;color:#765632;font-variant-numeric:tabular-nums}
+.download{display:block;width:100%;padding:10px;margin-top:13px;text-align:center;border:1px solid #a9793c;background:linear-gradient(#f9e9c6,#e6c590);color:#69401c;font-size:18px;font-weight:700;letter-spacing:.02em;text-decoration:none;box-shadow:0 2px 7px #6d461d24}
+.download[aria-disabled=true]{opacity:.5;cursor:default}
+.song-status{margin:9px 0 0;font-size:16px;font-style:italic;color:#8b6940;text-align:center}.song-status:empty{display:none}
+.spotify{margin:18px auto 0;text-align:left;border:1px solid #c99d63;background:#fff7e9b8}
+.spotify summary{list-style:none;padding:15px 13px;cursor:pointer;font-size:20px;font-weight:600;display:flex;align-items:center;gap:9px;line-height:1.1}
+.spotify summary::-webkit-details-marker{display:none}
+.spotify summary::after{content:'+';font:22px Georgia,serif;color:#805020;margin-left:auto}
+.spotify[open] summary::after{content:'−'}
+.spotify-mark{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;border:1px solid #b78a4a;background:#f3dec0;color:#805020;font-size:20px}
+.spotify-content{padding:0 15px 16px;border-top:1px solid #d4b989;font-size:17px;line-height:1.35}
+.spotify-content h3{font-size:22px;margin:14px 0 7px}
+.spotify-content ol{padding-left:22px;margin:0 0 12px}.spotify-content li{margin:7px 0}.spotify-content p{margin:12px 0 8px;font-style:italic}
+.source{color:#805020;text-underline-offset:3px}
+footer{margin:27px auto 8px;font-size:clamp(18px,2vw,23px);font-style:italic;line-height:1.25}footer p{margin:0}
+@media(max-width:680px) and (orientation:portrait){:root{--travel-art:url('assets/reise-hintergrund-iphone.webp')}}
+@media(max-width:680px){.page{padding:62px 0 40px}.paper{width:84%;padding:25px 11px 22px;outline-offset:-6px}.hero{padding:10px 0 5px}.compass{font-size:15px;letter-spacing:1px}.eyebrow{font-size:10px;margin-top:9px}h1{font-size:clamp(37px,9.8vw,58px);line-height:.99;margin:12px 0}.subtitle{font-size:19px;margin:14px 0}.ornament{font-size:17px;letter-spacing:1px;margin:12px 0}.collection{padding:17px 7px 17px}h2{font-size:17px;letter-spacing:.07em;margin:4px 0 14px}.song{padding:11px}.song-heading{gap:11px}.cover{flex-basis:81px;width:81px}.cover-symbol{font-size:32px}.track-info h3{font-size:24px}.track-info p{font-size:16px}.spotify summary{font-size:18px;padding:12px 10px}.spotify-content{padding:0 11px 12px}.download{font-size:17px}footer{font-size:18px}}
+@media(max-width:365px){.paper{width:88%}.collection{padding-left:5px;padding-right:5px}.cover{flex-basis:68px;width:68px}}
