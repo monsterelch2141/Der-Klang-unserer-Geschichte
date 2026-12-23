@@ -13,18 +13,52 @@
     [hidden]{display:none!important}
     .welcome-header{padding-bottom:0}
     .welcome-header h1{margin-top:16px}
-    .letter{max-width:570px;margin:6px auto 0;padding:24px 24px 22px;text-align:left;background:#fff9ebad;border:1px solid #c99d63;box-shadow:0 3px 18px #8c60261c;line-height:1.42;font-size:clamp(20px,2.4vw,24px)}
-    .letter p{margin:0 0 16px}
-    .letter p:last-child{margin-bottom:0}
-    .letter .salutation{font-size:clamp(28px,3.8vw,40px);font-weight:400;font-family:'Great Vibes',cursive;color:#764318;line-height:1.15;margin-bottom:18px}
-    .letter .signature{margin-top:25px;line-height:1.3}
-    .letter .signed{display:block;font:400 clamp(29px,4vw,42px)/1.2 'Great Vibes',cursive;color:#764318;margin-top:8px}
+    /* Ein persönlicher Brief auf gealtertem, goldgefasstem Luminara-Papier. */
+    .letter{
+      position:relative;isolation:isolate;max-width:570px;margin:12px auto 0;
+      padding:36px 36px 32px;text-align:left;
+      color:#634326;font:500 clamp(20px,2.4vw,24px)/1.44 'Cormorant Garamond',Georgia,serif;
+      background:
+        radial-gradient(ellipse at 2% 5%,#9c65232e 0%,transparent 23%),
+        radial-gradient(ellipse at 97% 97%,#b07c3535 0%,transparent 24%),
+        radial-gradient(ellipse at 52% 38%,#fff5d9 0%,#f6e5bb 65%,#e6c891 100%);
+      border:1px solid #b68b49;
+      outline:1px solid #c9a268;outline-offset:-7px;
+      box-shadow:inset 0 0 23px #9c652321,0 6px 21px #8c60262a;
+      overflow:hidden;
+    }
+    .letter::before{
+      content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+      opacity:.18;background:
+        repeating-linear-gradient(3deg,transparent 0px,transparent 3px,#95662511 4px,transparent 5px),
+        repeating-linear-gradient(93deg,transparent 0px,transparent 7px,#fff8e83b 8px,transparent 9px);
+      mix-blend-mode:multiply;
+    }
+    .letter::after{content:'';position:absolute;inset:12px;pointer-events:none;border:1px solid #c59c5e65;z-index:-1}
+    .letter-corner{position:absolute;color:#a87937;font:29px/1 Georgia,serif;pointer-events:none;text-shadow:0 1px #ffedc5;}
+    .letter-corner.tl{top:12px;left:13px}.letter-corner.tr{top:12px;right:13px;transform:scaleX(-1)}
+    .letter-corner.bl{bottom:12px;left:13px;transform:scaleY(-1)}.letter-corner.br{bottom:12px;right:13px;transform:rotate(180deg)}
+    .letter-flourish{display:flex;align-items:center;justify-content:center;gap:12px;color:#a9793e;font-family:Georgia,serif;font-size:16px;margin:0 auto 17px;max-width:230px;line-height:1}
+    .letter-flourish::before,.letter-flourish::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#b68b49)}
+    .letter-flourish::after{transform:scaleX(-1)}
+    .letter p{margin:0 0 17px}
+    .letter .salutation{font-size:clamp(35px,4.6vw,48px);font-weight:400;font-family:'Great Vibes',cursive;color:#764318;line-height:1.13;margin-bottom:21px;text-shadow:0 1px #fffbeb}
+    .letter .opening::first-letter{float:left;font:400 2.75em/.78 'Great Vibes',Georgia,serif;color:#9e6d32;margin:.09em .09em 0 0}
+    .letter .heart-paragraph{text-align:center;font-style:italic;font-weight:600;line-height:1.4;color:#78512b;margin:24px 0;padding:16px 3px;border-top:1px solid #c6a16b88;border-bottom:1px solid #c6a16b88}
+    .letter .christmas-wish{color:#75451f;font-weight:700}
+    .letter-closing{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:27px}
+    .letter .signature{margin:0;line-height:1.3;min-width:0}
+    .letter .signed{display:block;font:400 clamp(30px,4.3vw,43px)/1.2 'Great Vibes',cursive;color:#764318;margin-top:10px}
+    .letter-seal{position:relative;display:grid;place-items:center;flex:0 0 66px;width:66px;height:66px;aspect-ratio:1;border-radius:47% 50% 46% 52%;transform:rotate(-13deg);background:radial-gradient(circle at 34% 26%,#b95943,#8b3129 53%,#591d1d 100%);box-shadow:0 3px 5px #65321d55,inset 0 1px 3px #f4a67d9c,inset 0 -3px 4px #5118158c; color:#e4b088}
+    .letter-seal::before{content:'';position:absolute;inset:6px;border-radius:50%;border:1px solid #e0a57b9c;box-shadow:inset 0 0 3px #51221c8c,0 1px 2px #4e1b18a8}
+    .letter-seal::after{content:'❦';font:37px/1 Georgia,serif;text-shadow:0 1px #541b18,0 -1px #e8a47f6b;transform:rotate(13deg)}
     .reveal-button{display:block;width:min(100%,400px);margin:24px auto 10px;padding:13px 15px;border:1px solid #a9793c;background:linear-gradient(#f9e9c6,#e6c590);color:#69401c;font-weight:700;font-size:clamp(18px,2.4vw,23px);line-height:1.2;box-shadow:0 3px 8px #6d461d24;cursor:pointer}
     .reveal-button:hover{background:#fff0ce}
     .return-letter{display:block;margin:20px auto 4px;padding:9px 10px;border:0;background:transparent;color:#805020;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:18px}
     .reveal-in{animation:gentle-reveal .7s ease-out both}
     @keyframes gentle-reveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-    @media(max-width:680px){.letter{font-size:20px;padding:17px 12px;line-height:1.38}.letter p{margin-bottom:15px}.letter .salutation{font-size:32px}.reveal-button{margin-top:18px;padding:12px 8px;font-size:19px}}
+    @media(max-width:680px){.letter{font-size:20px;padding:33px 21px 29px;line-height:1.42;outline-offset:-5px}.letter::after{inset:9px}.letter-corner{font-size:22px}.letter-corner.tl,.letter-corner.tr{top:9px}.letter-corner.bl,.letter-corner.br{bottom:9px}.letter-corner.tl,.letter-corner.bl{left:10px}.letter-corner.tr,.letter-corner.br{right:10px}.letter p{margin-bottom:15px}.letter .salutation{font-size:35px;margin-bottom:19px}.letter .heart-paragraph{margin:21px 0;padding:14px 0}.letter-closing{gap:9px;margin-top:22px}.letter .signature{margin:0}.letter .signed{font-size:32px}.letter-seal{flex-basis:48px;width:48px;height:48px}.letter-seal::before{inset:5px}.letter-seal::after{font-size:27px}.reveal-button{margin-top:18px;padding:12px 8px;font-size:19px}}
+    @media(max-width:365px){.letter{padding:30px 17px 25px;font-size:19px}.letter-closing{gap:6px}.letter .signed{font-size:28px}.letter-seal{flex-basis:42px;width:42px;height:42px}.letter-seal::after{font-size:24px}}
     @media(prefers-reduced-motion:reduce){.reveal-in{animation:none}}
   </style>
 </head>
@@ -39,14 +73,16 @@
           <div class="ornament" aria-hidden="true">❦ ─── ✧ ─── ❦</div>
         </header>
         <div class="letter">
+          <span class="letter-corner tl" aria-hidden="true">❦</span><span class="letter-corner tr" aria-hidden="true">❦</span><span class="letter-corner bl" aria-hidden="true">❦</span><span class="letter-corner br" aria-hidden="true">❦</span>
+          <div class="letter-flourish" aria-hidden="true">✧ ❦ ✧</div>
           <p class="salutation">Meine liebe Quatschi,</p>
-          <p>herzlichen Glückwunsch! Du hast es geschafft, das Geheimnis Luminaras zu lüften, die 24 verschollenen Blüten wiederzufinden und seine Magie zu bewahren.</p>
+          <p class="opening">herzlichen Glückwunsch! Du hast es geschafft, das Geheimnis Luminaras zu lüften, die 24 verschollenen Blüten wiederzufinden und seine Magie zu bewahren.</p>
           <p>In den vergangenen Wochen bist du durch eine Welt gereist, die von unseren gemeinsamen Erinnerungen erzählt. Von den Orten, die wir entdeckt haben, den Abenteuern, die wir erlebt haben, und all den kleinen Momenten, die unsere Geschichte zu etwas ganz Besonderem machen.</p>
-          <p>Doch die schönste Magie dieser Geschichte liegt weder in den Sternen noch in den Blüten Luminaras. Sie liegt in dem, was uns verbindet.</p>
+          <p class="heart-paragraph">Doch die schönste Magie dieser Geschichte liegt weder in den Sternen noch in den Blüten Luminaras. Sie liegt in dem, was uns verbindet.</p>
           <p>Zum Abschluss dieser Reise wartet noch eine letzte Überraschung auf dich. Etwas ganz Persönliches, das ich mit ganz viel Liebe für dich vorbereitet habe.</p>
           <p>Mit dem heutigen Tag endet zwar die Geschichte Luminaras, aber unsere eigene hat noch unzählige ungeschriebene Seiten. Und ich freue mich darauf, jede einzelne davon mit dir zu füllen.</p>
-          <p><strong>Ich liebe dich. Frohe Weihnachten, mein Schatz!</strong></p>
-          <p class="signature">In Liebe,<span class="signed">Dein Quatsch Quatsch ♡</span></p>
+          <p class="christmas-wish"><strong>Ich liebe dich. Frohe Weihnachten, mein Schatz!</strong></p>
+          <div class="letter-closing"><p class="signature">In Liebe,<span class="signed">Dein Quatsch Quatsch ♡</span></p><span class="letter-seal" aria-hidden="true"></span></div>
         </div>
         <button id="reveal-secret" type="button" class="reveal-button" aria-controls="music-view">✧ Das letzte Geheimnis enthüllen ✧</button>
         <noscript><p>Bitte aktiviere JavaScript, um die letzte Überraschung zu öffnen.</p></noscript>
