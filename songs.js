@@ -1,13 +1,11 @@
-// Für jedes fertige Lied eine MP3 (mit eingebetteten ID3-Tags und Cover)
-// sowie ein quadratisches Cover hinzufügen und einen Eintrag aktivieren.
-// Alle Dateipfade sind relativ zum Repository.
+// Album: Wherever We Go
 window.SONGS = [
-  // {
-  //   title: "Liedtitel",
-  //   artist: "Künstler",
-  //   album: "Der Klang unserer Geschichte",
-  //   cover: "covers/liedtitel.jpg",
-  //   audio: "songs/liedtitel.mp3",
-  //   filename: "Liedtitel.mp3"
-  // }
+  {
+    title: "My Brightest Star",
+    artist: "Q",
+    album: "Wherever We Go",
+    cover: "Wherever We Go.jpg",
+    audio: "My Brightest Star.mp3",
+    filename: "My Brightest Star.mp3"
+  }
 ];

@@ -30,7 +30,7 @@
       cover.append(image);
     } else cover.append(placeholder());
     const info = make('div','track-info');
-    info.append(make('h3','',track.title),make('p','',track.artist || ''));
+    info.append(make('h3','',track.title),make('p','',[track.artist,track.album].filter(Boolean).join(' · ')));
     heading.append(cover,info);
     const controls = make('div','song-controls');
     const play = make('button','play','▶');
