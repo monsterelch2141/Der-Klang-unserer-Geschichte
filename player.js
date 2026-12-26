@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const root = document.querySelector('#songs');
-  const tracks = Array.isArray(window.SONGS) ? window.SONGS.filter(t => t && t.audio && t.title) : [];
+  const tracks = Array.isArray(window.SONGS) ? window.SONGS.filter(t => t && t.title) : [];
   let active = null;
   const make = (tag, cls, txt) => {
     const node = document.createElement(tag);
@@ -17,6 +17,69 @@
     box.append(make('span','cover-stars','✧ ✦ ✧'),document.createTextNode('♫'),make('span','cover-stars','✧ ❦ ✧'));
     return box;
   };
+  function renderLyrics(track, audio) {
+    const details = make('details','lyrics');
+    const summary = make('summary','lyrics-toggle');
+    const symbol = make('span','lyrics-icon','▤');
+    symbol.setAttribute('aria-hidden','true');
+    summary.append(symbol, make('span','','Liedtext'));
+    details.append(summary);
+    const panel = make('div','lyrics-panel');
+    details.append(panel);
+    const sections = Array.isArray(track.lyrics) ? track.lyrics : [];
+    const timed = [];
+    let last = null;
+    const validSections = sections.filter(s=>s && Array.isArray(s.lines) && s.lines.length);
+    if (!validSections.length) {
+      panel.append(make('p','lyrics-empty','Der Liedtext wird noch ergänzt.'));
+      return details;
+    }
+    const reader = make('div','lyrics-reader');
+    reader.setAttribute('aria-label','Liedtext zu '+track.title);
+    for(const section of validSections) {
+      const group = make('section','lyric-section');
+      if(section.label) group.append(make('h4','lyric-section-name',section.label));
+      for(const row of section.lines) {
+        const line = typeof row === 'string' ? {text:row} : row;
+        if(!line || typeof line.text !== 'string' || !line.text.trim()) continue;
+        const p = make('p','lyric-line',line.text);
+        group.append(p);
+        if(Number.isFinite(line.start) && line.start>=0) timed.push({node:p,start:line.start,end:Number.isFinite(line.end)?line.end:null});
+      }
+      reader.append(group);
+    }
+    if(audio && timed.length) {
+      timed.sort((a,b)=>a.start-b.start);
+      const follow = make('label','lyrics-follow');
+      const check = make('input');check.type='checkbox';check.checked=true;
+      follow.append(check,make('span','','Beim Hören mitlesen'));
+      panel.append(follow);
+      reader.classList.add('has-timing');
+      function followLine(node){
+        // Scroll only inside the lyrics panel, never the outer page.
+        const panelRect=reader.getBoundingClientRect(), lineRect=node.getBoundingClientRect();
+        reader.scrollTo({top:reader.scrollTop+lineRect.top-panelRect.top-(reader.clientHeight-lineRect.height)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      }
+      function highlight(){
+        const t=audio.currentTime;
+        let current=null;
+        for(let i=0;i<timed.length;i++){
+          const item=timed[i],end=item.end??timed[i+1]?.start??Infinity;
+          if(t>=item.start && t<end)current=item;
+          if(item.start>t)break;
+        }
+        if(current===last)return;
+        if(last){last.node.classList.remove('current');last.node.removeAttribute('aria-current');}
+        if(current){current.node.classList.add('current');current.node.setAttribute('aria-current','true');if(details.open&&check.checked)followLine(current.node);}
+        last=current;
+      }
+      for(const event of ['timeupdate','seeked','loadedmetadata','play','ended'])audio.addEventListener(event,highlight);
+      details.addEventListener('toggle',()=>{if(details.open){highlight();if(last&&check.checked)followLine(last.node);}});
+      check.addEventListener('change',()=>{if(check.checked&&last&&details.open)followLine(last.node);});
+    }
+    panel.append(reader);
+    return details;
+  }
   function render(track) {
     const available = !!track.audio;
     const card = make('article','song');
@@ -46,12 +109,12 @@
     const download = make(available?'a':'span','download','↓ MP3 herunterladen');
     if (available) { download.href = track.audio; download.download = track.filename || track.title+'.mp3'; }
     else download.setAttribute('aria-disabled','true');
-    const status = make('p','song-status',available?'':'Hier erscheint bald dein erstes Lied.');
+    const status = make('p','song-status',available?'':'Die Aufnahme folgt.');
     status.setAttribute('role','status');
     card.append(heading,controls,download,status);
     if (available) {
       const audio = make('audio');
-      audio.src=track.audio; audio.preload='metadata'; card.append(audio);
+      audio.src=track.audio; audio.preload='metadata'; card.append(renderLyrics(track,audio),audio);
       const sync = () => {
         elapsed.textContent=time(audio.currentTime);
         length.textContent=Number.isFinite(audio.duration)?time(audio.duration):'–:––';
@@ -84,7 +147,7 @@
       audio.addEventListener('ended',()=>{setPlaying(false);sync();});
       audio.addEventListener('error',()=>{setPlaying(false);status.textContent='Die Audiodatei ist derzeit nicht verfügbar.';});
       for (const event of ['loadedmetadata','durationchange','timeupdate','seeked']) audio.addEventListener(event,sync);
-    }
+    } else card.append(renderLyrics(track,null));
     return card;
   }
   if(tracks.length) for(const track of tracks) root.append(render(track));

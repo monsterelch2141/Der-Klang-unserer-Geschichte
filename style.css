@@ -54,3 +54,23 @@ footer{margin:27px auto 8px;font-size:clamp(18px,2vw,23px);font-style:italic;lin
 @media(max-width:680px) and (orientation:portrait){:root{--travel-art:url('assets/reise-hintergrund-iphone.webp')}}
 @media(max-width:680px){.page{padding:62px 0 40px}.paper{width:84%;padding:25px 11px 22px;outline-offset:-6px}.hero{padding:10px 0 5px}.compass{font-size:15px;letter-spacing:1px}.eyebrow{font-size:10px;margin-top:9px}h1{font-size:clamp(37px,9.8vw,58px);line-height:.99;margin:12px 0}.subtitle{font-size:19px;margin:14px 0}.ornament{font-size:17px;letter-spacing:1px;margin:12px 0}.collection{padding:17px 7px 17px}h2{font-size:17px;letter-spacing:.07em;margin:4px 0 14px}.song{padding:11px}.song-heading{gap:11px}.cover{flex-basis:81px;width:81px}.cover-symbol{font-size:32px}.track-info h3{font-size:24px}.track-info p{font-size:16px}.spotify summary{font-size:18px;padding:12px 10px}.spotify-content{padding:0 11px 12px}.download{font-size:17px}footer{font-size:18px}}
 @media(max-width:365px){.paper{width:88%}.collection{padding-left:5px;padding-right:5px}.cover{flex-basis:68px;width:68px}}
+
+/* Liedtexte im selben Pergamentstil wie die Songkarten. */
+.lyrics{margin-top:7px;min-width:0}
+.lyrics-toggle{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 12px;cursor:pointer;list-style:none;color:#805020;font-weight:600;font-size:17px;}
+.lyrics-toggle::-webkit-details-marker{display:none}
+.lyrics-icon{font:22px/1 Georgia,serif;}
+.lyrics-toggle::after{content:'+';font:17px Georgia,serif;margin-left:2px;}
+.lyrics[open] .lyrics-toggle::after{content:'−'}
+.lyrics-toggle:hover{color:#593820;background:#f9ecd4}
+.lyrics-panel{border-top:1px solid #d5b686;padding:8px 2px 3px}
+.lyrics-empty{margin:8px 0 12px;text-align:center;font-style:italic;color:#86653c;font-size:17px}
+.lyrics-reader{max-height:min(480px,65svh);overflow-y:auto;overscroll-behavior:contain;padding:7px 10px 12px;background:#fff7e9;position:relative;scrollbar-color:#b78a4a transparent;scrollbar-width:thin}
+.lyric-section+.lyric-section{margin-top:22px}
+.lyric-section-name{margin:14px 0 9px;font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#805020}
+.lyric-line{margin:3px 0;padding:4px 7px;font-size:clamp(19px,2.4vw,25px);line-height:1.28;font-weight:500;overflow-wrap:anywhere;border-radius:4px}
+.lyrics-reader.has-timing .lyric-line{color:#7b654a}
+.lyrics-reader.has-timing .lyric-line.current{color:#fffdf6;background:#895e34;font-weight:700;}
+.lyrics-follow{display:flex;gap:8px;align-items:center;font-size:16px;color:#805020;padding:7px 10px}
+.lyrics-follow input{accent-color:#895e34;margin:0;width:17px;height:17px}
+@media(max-width:680px){.lyrics-reader{padding:5px 5px 10px}.lyric-line{font-size:20px;line-height:1.3}}
