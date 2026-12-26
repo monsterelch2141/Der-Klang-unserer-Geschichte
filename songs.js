@@ -9,7 +9,125 @@ window.SONGS = [
     cover: "Wherever We Go.jpg",
     audio: "My Brightest Star.mp3",
     filename: "My Brightest Star.mp3",
-    lyrics: []
+    lyrics: [
+      {
+        "label": "Strophe 1",
+        "lines": [
+          "My mind full of thoughts,",
+          "As usual, a few minutes late,",
+          "Pulling up to your door,",
+          "Somewhere nervous and afraid.",
+          "",
+          "You and me together,",
+          "Unsure how the day will end,",
+          "Driving in my car,",
+          "Driven by a magic spark.",
+          "",
+          "I don't know what I'm doing,",
+          "But I know that this is right,",
+          "Deep in my heart,",
+          "You belong to my side.",
+          "",
+          "This moment feels surreal,",
+          "But I'm still too shy to take your hand,",
+          "Sitting close to you,",
+          "Watching a preview of the stars."
+        ]
+      },
+      {
+        "label": "Refrain",
+        "lines": [
+          "And looking up into the nightsky,",
+          "But the only thing I see,",
+          "Is the brightest star,",
+          "Laying besides me.",
+          "",
+          "And I know you're my forever,",
+          "Even though our story just began,",
+          "But you're my brightest star,",
+          "And I'll always love you.",
+          "",
+          "And I love you more,",
+          "More than you think,",
+          "More than you could ever imagine.",
+          "And I'll love you 'till the end of time,",
+          "You'll always be mine, forever."
+        ]
+      },
+      {
+        "label": "Strophe 2",
+        "lines": [
+          "The sky turns dark,",
+          "But the day cannot end,",
+          "Getting home alone,",
+          "I don't want to let you go.",
+          "",
+          "A cold wind blows outside,",
+          "Your presence keeps me warm,",
+          "And I give you,",
+          "A blanket from my car.",
+          "",
+          "Time is flying by so fast,",
+          "This tension under shootin' stars,",
+          "I want you,",
+          "Forever and only you."
+        ]
+      },
+      {
+        "label": "Refrain",
+        "lines": [
+          "And looking up into the nightsky,",
+          "But the only thing I see,",
+          "Is the brightest star,",
+          "Laying besides me.",
+          "",
+          "And I know you're my forever,",
+          "Even though our story just began,",
+          "But you're my brightest star,",
+          "And I'll always love you.",
+          "",
+          "And I love you more,",
+          "More than you think,",
+          "More than you could ever imagine.",
+          "And I'll love you 'till the end of time,",
+          "You'll always be mine, forever."
+        ]
+      },
+      {
+        "label": "Bridge",
+        "lines": [
+          "Your love is what I desire,",
+          "And it's my heart that's on fire,",
+          "Seeing your beauty looking at me,",
+          "Through those precious eyes.",
+          "",
+          "My heart is racing,",
+          "And my brain explodes,",
+          "I forget to breathe,",
+          "As my lips are touching yours."
+        ]
+      },
+      {
+        "label": "Letzter Refrain",
+        "lines": [
+          "And looking up into the nightsky,",
+          "But the only thing I see,",
+          "Is the brightest star,",
+          "Laying besides me.",
+          "",
+          "And I know you're my forever,",
+          "Even though our story just began,",
+          "But you're my brightest star,",
+          "And I'll always love you.",
+          "",
+          "And I love you more,",
+          "More than you think,",
+          "More than you could ever imagine.",
+          "And I'll love you 'till the end of time,",
+          "You'll always be mine, forever."
+        ]
+      }
+    ]
   },
   {
     title: "Open Arms",
