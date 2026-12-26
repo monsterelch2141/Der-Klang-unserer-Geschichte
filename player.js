@@ -35,13 +35,17 @@
       return details;
     }
     const reader = make('div','lyrics-reader');
+    reader.lang='en';
     reader.setAttribute('aria-label','Liedtext zu '+track.title);
     for(const section of validSections) {
       const group = make('section','lyric-section');
-      if(section.label) group.append(make('h4','lyric-section-name',section.label));
+      if(section.label) {const title=make('h4','lyric-section-name',section.label);title.lang='de';group.append(title);}
       for(const row of section.lines) {
         const line = typeof row === 'string' ? {text:row} : row;
-        if(!line || typeof line.text !== 'string' || !line.text.trim()) continue;
+        if(!line || typeof line.text !== 'string') continue;
+        if(!line.text.trim()) {
+          const gap=make('div','lyric-space');gap.setAttribute('aria-hidden','true');group.append(gap);continue;
+        }
         const p = make('p','lyric-line',line.text);
         group.append(p);
         if(Number.isFinite(line.start) && line.start>=0) timed.push({node:p,start:line.start,end:Number.isFinite(line.end)?line.end:null});
