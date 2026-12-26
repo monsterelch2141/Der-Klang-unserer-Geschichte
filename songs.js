@@ -130,12 +130,12 @@ window.SONGS = [
     ]
   },
   {
-    title: "Open Arms",
+    title: "Where You Belong",
     artist: "Q",
     album: "Wherever We Go",
     cover: "Wherever We Go.jpg",
-    audio: null,
-    filename: "Open Arms.mp3",
+    audio: "Where You Belong.mp3",
+    filename: "Where You Belong.mp3",
     lyrics: [
       {
         "label": "Strophe 1",
